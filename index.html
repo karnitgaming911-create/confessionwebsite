@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message Just For You</title>
+    <style>
+        /* === 2025 Modern Dark-Mode & Global Styles === */
+        :root {
+            --color-primary: #FF6B6B; /* Soft Red/Pink for focus */
+            --color-secondary: #4ECDC4; /* Teal for accents */
+            --color-background: #0D1117; /* GitHub Dark Mode Blue-Black */
+            --color-text: #E6E6E6; /* Light gray */
+            --font-family: 'Inter', sans-serif; /* Modern Sans-serif */
+            --transition-speed: 0.6s;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;600;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Full Screen Sections */
+        .section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease-in-out;
+        }
+
+        .active {
+            opacity: 1;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 4.5vw;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+
+        p {
+            font-size: 1.5vw;
+            font-weight: 300;
+            line-height: 1.6;
+            max-width: 800px;
+        }
+
+        /* Interactive Button Style (The Vibe: Glassmorphism/Neumorphism Hybrid) */
+        .interactive-button {
+            margin-top: 40px;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-background);
+            background-color: var(--color-primary);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4), 
+                        inset 0 0 10px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .interactive-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        .interactive-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(255, 107, 107, 0.3);
+        }
+
+        /* === Section-Specific Styles === */
+
+        /* Section 1: The Mystery (Subtle Pulse Animation) */
+        #mystery-text {
+            color: var(--color-secondary);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { text-shadow: 0 0 5px var(--color-secondary); opacity: 0.8; }
+            to { text-shadow: 0 0 20px var(--color-secondary); opacity: 1; }
+        }
+        
+        /* Section 2: The Build-Up (Visual narrative via CSS classes manipulated by JS) */
+        .build-up-line {
+            opacity: 0.2;
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            margin: 15px 0;
+            font-size: 2vw;
+        }
+        .build-up-line.highlight {
+            opacity: 1;
+            transform: scale(1.1);
+            color: var(--color-primary);
+        }
+
+        /* Section 3: The Confession (The Big Reveal) */
+        #confession-content {
+            opacity: 0;
+            transition: opacity 2s ease-in;
+            font-size: 6vw; /* HUGE! */
+            color: var(--color-primary);
+        }
+        .confession-revealed #confession-content {
+            opacity: 1;
+            animation: sparkle 1.5s ease-out;
+        }
+
+        @keyframes sparkle {
+            0% { transform: scale(0.8); filter: brightness(2); }
+            100% { transform: scale(1); filter: brightness(1); }
+        }
+
+        /* Section 4: The Final Note (Interactive element with subtle gradient) */
+        #final-message {
+            background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 3vw;
+        }
+
+        #answer-link {
+            text-decoration: none;
+        }
+
+        /* Media Queries for Responsiveness (Mobile Adaptation) */
+        @media (max-width: 768px) {
+            h1 { font-size: 8vw; }
+            p { font-size: 4vw; }
+            .build-up-line { font-size: 5vw; }
+            #confession-content { font-size: 12vw; }
+            #final-message { font-size: 6vw; }
+            .interactive-button { font-size: 1rem; padding: 12px 25px; }
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div id="section1" class="section active">
+        <h1 id="mystery-text">There's something I need to show you.</h1>
+        <p>A message that has been building up for a long time, just waiting for the right moment.</p>
+        <button class="interactive-button" onclick="goToSection(2)">Discover the Truth</button>
+    </div>
+
+    <div id="section2" class="section">
+        <h1>The Moments Leading Up</h1>
+        <p class="build-up-line" data-scroll-id="1">It started with a simple smile across the room.</p>
+        <p class="build-up-line" data-scroll-id="2">Then, the endless conversations that made hours feel like minutes.</p>
+        <p class="build-up-line" data-scroll-id="3">I realized I was always searching for your name in my notifications.</p>
+        <p class="build-up-line" data-scroll-id="4">The way you talk about your passions makes the world a better place.</p>
+        <p class="build-up-line" data-scroll-id="5">My heart beats a little differently when you're around.</p>
+        <p class="build-up-line" data-scroll-id="6">And now, there's no turning back from this feeling.</p>
+        <button class="interactive-button" onclick="goToSection(3)">Ready for the next step?</button>
+    </div>
+
+    <div id="section3" class="section">
+        <h1>This is the moment.</h1>
+        <p>Take a deep breath. When you click the button, my entire truth will be revealed.</p>
+        <button id="confession-button" class="interactive-button" onclick="revealConfession()">
+            Click To Reveal My Heart
+        </button>
+        <h1 id="confession-content">I LOVE YOU</h1>
+    </div>
+
+    <div id="section4" class="section">
+        <h1 id="final-message">You are everything I never knew I was looking for.</h1>
+        <p>This message is my only truth. Please take your time, and when you are ready...</p>
+        <a id="answer-link" href="sms:YOUR_PHONE_NUMBER?body=My%20answer%20to%20your%20message%20is..." target="_blank">
+            <button class="interactive-button">
+                Answer Me
+            </button>
+        </a>
+        <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.6;">(Clicking "Answer Me" will open your messaging app to send a reply.)</p>
+    </div>
+
+    <script>
+        // === Interactive JavaScript Logic ===
+
+        let currentSection = 1;
+        const totalSections = 4;
+        const sections = document.querySelectorAll('.section');
+
+        // Initial state setup
+        sections.forEach((section, index) => {
+            if (index + 1 !== currentSection) {
+                section.classList.remove('active');
+            }
+        });
+
+        // Function to navigate between sections
+        function goToSection(target) {
+            if (target < 1 || target > totalSections) return;
+            
+            // Hide current section
+            document.getElementById(`section${currentSection}`).classList.remove('active');
+            
+            // Update and show new section
+            currentSection = target;
+            const newSection = document.getElementById(`section${currentSection}`);
+            newSection.classList.add('active');
+            
+            // Special handling for section 2 (The Build-Up Scroller)
+            if (currentSection === 2) {
+                initBuildUpAnimation();
+            }
+        }
+
+        // Section 2: Progressive Reveal Logic
+        let highlightIndex = 0;
+        let animationInterval;
+        
+        function initBuildUpAnimation() {
+            const lines = document.querySelectorAll('.build-up-line');
+            lines.forEach(line => line.classList.remove('highlight')); // Reset
+            highlightIndex = 0;
+            
+            // Start interval for progressive highlighting
+            clearInterval(animationInterval);
+            animationInterval = setInterval(() => {
+                if (highlightIndex < lines.length) {
+                    lines[highlightIndex].classList.add('highlight');
+                    highlightIndex++;
+                } else {
+                    clearInterval(animationInterval); // Stop when all are highlighted
+                }
+            }, 800); // Highlight a new line every 0.8 seconds
+        }
+
+        // Section 3: The Confession Reveal Logic
+        function revealConfession() {
+            const section3 = document.getElementById('section3');
+            const button = document.getElementById('confession-button');
+            const content = document.getElementById('confession-content');
+
+            // Hide the button and main text, show the confession
+            button.style.opacity = '0';
+            section3.querySelector('h1:not(#confession-content)').style.opacity = '0';
+            section3.querySelector('p').style.opacity = '0';
+            
+            // Apply the revealed class to trigger the confession content animation
+            section3.classList.add('confession-revealed');
+
+            // After the confession animation, replace the button with the next section button
+            setTimeout(() => {
+                button.innerText = "Continue to the Final Note";
+                button.onclick = () => goToSection(4);
+                button.style.opacity = '1';
+                button.style.backgroundColor = 'var(--color-secondary)';
+                button.style.boxShadow = '0 4px 15px rgba(78, 205, 196, 0.4)';
+            }, 2500); // Wait for the "I LOVE YOU" animation to finish before showing the next button
+        }
+
+
+        // Optional: Keyboard Navigation for Desktop
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSection < totalSections) {
+                    goToSection(currentSection + 1);
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSection > 1) {
+                    goToSection(currentSection - 1);
+                }
+            }
+        });
+        
+    </script>
+</body>
+</html>
